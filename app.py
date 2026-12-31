@@ -3,7 +3,7 @@ import streamlit as st
 import torch
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-MODEL_NAME = "sshleifer/distilbart-cnn-12-6"
+MODEL_NAME = "facebook/bart-large-cnn"
 CHUNK_TOKENS = 900
 MIN_WORDS = 50
 
