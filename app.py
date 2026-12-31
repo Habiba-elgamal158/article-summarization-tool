@@ -35,7 +35,7 @@ def summarize(text, tokenizer, model, device):
         ids = model.generate(
             **inputs,
             max_length=min(142, max(30, n)),
-            min_length=min(40, n // 3),  
+            min_length=min(40, n // 3), 
             num_beams=4,
             no_repeat_ngram_size=3,
             early_stopping=True,
@@ -45,7 +45,7 @@ def summarize(text, tokenizer, model, device):
 st.set_page_config(page_title="Article Summarizer")
 st.markdown("""
 <style>
-.stApp { background: linear-gradient(180deg, #EDE7FB 0%, #F8F6FD 100%); }
+.stApp { background: linear-gradient(180deg, #FDF4F8 0%, #FDF4F8 100%); }
 [data-testid="stHeader"] { background: transparent; }
 .block-container {
     background: #FFFFFF;
@@ -54,22 +54,22 @@ st.markdown("""
     margin-bottom: 3rem;
     padding: 2.5rem;
     border-radius: 20px;
-    box-shadow: 0 10px 40px rgba(91, 63, 160, 0.12);
+    box-shadow: 0 10px 40px rgba(74, 29, 79, 0.12);
 }
-h1 { color: #4C2A92; text-align: center; }
-.subtitle { text-align: center; color: #6E6485; margin-bottom: 1.5rem; }
+h1 { color: #4A1D4F; text-align: center; }
+.subtitle { text-align: center; color: #80577F; margin-bottom: 1.5rem; }
 [data-testid="stFileUploaderDropzone"], textarea {
-    background: #F7F4FE !important;
+    background: #FDF4F8 !important;
 }
 .stButton > button {
     width: 100%;
-    background: #6D4AC4;
+    background: #C2418C;
     color: white;
     border: none;
     border-radius: 10px;
     padding: 0.7rem;
 }
-.stButton > button:hover { background: #5B3BAA; color: white; }
+.stButton > button:hover { background: #A83277; color: white; }
 </style>
 """, unsafe_allow_html=True)
 
