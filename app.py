@@ -3,10 +3,9 @@ import streamlit as st
 import torch
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-MODEL_NAME = "facebook/bart-large-cnn"
+MODEL_NAME = "sshleifer/distilbart-cnn-12-6"
 CHUNK_TOKENS = 900
 MIN_WORDS = 50
-
 
 @st.cache_resource(show_spinner="Loading the model...")
 def load_model():
@@ -14,7 +13,6 @@ def load_model():
     model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     return tokenizer, model.to(device).eval(), device
-
 
 def split_into_chunks(text, tokenizer):
     """Group whole sentences into chunks that fit the model."""
@@ -30,7 +28,6 @@ def split_into_chunks(text, tokenizer):
         chunks.append(" ".join(current))
     return chunks
 
-
 def summarize(text, tokenizer, model, device):
     inputs = tokenizer(text, max_length=1024, truncation=True, return_tensors="pt").to(device)
     n = inputs["input_ids"].shape[1]
@@ -45,8 +42,29 @@ def summarize(text, tokenizer, model, device):
         )
     return tokenizer.decode(ids[0], skip_special_tokens=True).replace(" .", ".").strip()
 
-
 st.set_page_config(page_title="Article Summarizer")
+
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(135deg, #F3E8FF 0%, #D8B4FE 50%, #A78BFA 100%);
+    background-attachment: fixed;
+}
+[data-testid="stHeader"] {
+    background: transparent;
+}
+.stButton > button {
+    background: linear-gradient(90deg, #7C3AED, #C026D3);
+    color: white;
+    border: none;
+}
+.stButton > button:hover {
+    color: white;
+    filter: brightness(1.1);
+}
+</style>
+""", unsafe_allow_html=True)
+
 st.title("Article Summarizer")
 st.write("Paste an English article or upload a .txt file.")
 
